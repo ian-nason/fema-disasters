@@ -1,0 +1,9 @@
+HTTP/2 200 
+content-type: application/jsonl+json
+access-control-allow-origin: *
+content-disposition: attachment; filename="DisasterDeclarationsSummaries.jsonl"
+x-response-time: 62.952ms
+cache-control: public, max-age=149
+date: Mon, 21 Dec 2026 03:06:18 GMT
+strict-transport-security: max-age=31536000 ; includeSubDomains
+

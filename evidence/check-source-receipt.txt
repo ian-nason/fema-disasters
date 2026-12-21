@@ -1,0 +1,3 @@
+pinned : {'record_count': 70702, 'max_row_last_refresh': '2026-12-19T12:05:26.678Z'}
+remote : {'record_count': 70702, 'max_row_last_refresh': '2026-12-19T12:05:26.678Z'}
+unchanged

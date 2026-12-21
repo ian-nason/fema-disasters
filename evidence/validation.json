@@ -1,0 +1,147 @@
+{
+  "built_at_utc": "2026-12-21T03:16:15Z",
+  "counties_where_designation_rows_exceed_distinct_disasters": 66,
+  "geography_type_counts": {
+    "county": 69079,
+    "other_non_county": 18,
+    "statewide": 464,
+    "tribal_area": 1141
+  },
+  "other_non_county_examples": [
+    "Aleutian Islands (Census Subarea)",
+    "Aur (County-equivalent)",
+    "Choctaw",
+    "Crow/Northern Cheyenne Area",
+    "Kiowa-Comanche-Apache-Fort Sill Apache-Caddo-Wichita",
+    "Palau Island (State)",
+    "San Felipe/Santa Ana Joint Area",
+    "San Felipe/Santo Domingo Joint Area",
+    "Stewart Community"
+  ],
+  "paginated_reconciliation": {
+    "id_sets_equal": true,
+    "paginated_distinct_ids": 70702,
+    "paginated_rows": 70702,
+    "retrieved": {
+      "retrieved_end_utc": "2026-12-21T03:08:31Z",
+      "retrieved_start_utc": "2026-12-21T03:08:21Z"
+    },
+    "row_count_equal": true,
+    "strata_by_state_equal": true,
+    "strata_by_type_equal": true
+  },
+  "qa_counts": {
+    "qa_disaster_field_conflicts": 0,
+    "qa_impossible_orderings": 2
+  },
+  "scan": {
+    "by_type": {
+      "DR": 46839,
+      "EM": 21698,
+      "FM": 2165
+    },
+    "county_000_rows": 1623,
+    "distinct_disasters": 5299,
+    "distinct_disasters_by_state": {
+      "AK": 95,
+      "AL": 104,
+      "AR": 89,
+      "AS": 17,
+      "AZ": 120,
+      "CA": 398,
+      "CO": 113,
+      "CT": 43,
+      "DC": 24,
+      "DE": 26,
+      "FL": 192,
+      "FM": 21,
+      "GA": 82,
+      "GU": 27,
+      "HI": 77,
+      "IA": 80,
+      "ID": 61,
+      "IL": 68,
+      "IN": 56,
+      "KS": 98,
+      "KY": 99,
+      "LA": 111,
+      "MA": 59,
+      "MD": 38,
+      "ME": 71,
+      "MH": 7,
+      "MI": 46,
+      "MN": 81,
+      "MO": 88,
+      "MP": 31,
+      "MS": 99,
+      "MT": 113,
+      "NC": 85,
+      "ND": 76,
+      "NE": 88,
+      "NH": 64,
+      "NJ": 60,
+      "NM": 129,
+      "NV": 116,
+      "NY": 118,
+      "OH": 61,
+      "OK": 260,
+      "OR": 174,
+      "PA": 64,
+      "PR": 51,
+      "PW": 1,
+      "RI": 31,
+      "SC": 51,
+      "SD": 99,
+      "TN": 97,
+      "TX": 392,
+      "UT": 62,
+      "VA": 77,
+      "VI": 33,
+      "VT": 62,
+      "WA": 226,
+      "WI": 57,
+      "WV": 86,
+      "WY": 45
+    },
+    "distinct_disasters_by_type": {
+      "DR": 2960,
+      "EM": 661,
+      "FM": 1678
+    },
+    "distinct_ids": 70702,
+    "flag_true_counts": {
+      "hmProgramDeclared": 30021,
+      "iaProgramDeclared": 16568,
+      "ihProgramDeclared": 11894,
+      "paProgramDeclared": 66176,
+      "tribalRequest": 189
+    },
+    "incident_end_before_begin_rows": 2,
+    "null_counts": {
+      "declarationRequestDate": 10,
+      "designatedIncidentTypes": 47812,
+      "disasterCloseoutDate": 17816,
+      "incidentEndDate": 616,
+      "lastIAFilingDate": 50808
+    },
+    "records": 70702
+  },
+  "snapshot": {
+    "bytes": 64562421,
+    "catalog_record_count": 70702,
+    "count_after": {
+      "count": 70702,
+      "rundate": "2026-12-21T03:09:41.731Z"
+    },
+    "count_before": {
+      "count": 70702,
+      "rundate": "2026-12-21T03:06:02.083Z"
+    },
+    "extraction_end_utc": "2026-12-21T03:06:33Z",
+    "extraction_start_utc": "2026-12-21T03:06:01Z",
+    "last_dataset_refresh": "2026-12-21T03:05:13.093Z",
+    "paginated_pull_utc": "2026-12-21T03:08:21Z/2026-12-21T03:08:31Z",
+    "records": 70702,
+    "sha256": "2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461"
+  }
+}

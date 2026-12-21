@@ -1,0 +1,54 @@
+repo: Nason/fema-disasters-database
+file: fema_disasters.duckdb
+pretty_name: FEMA Disaster Declarations (OpenFEMA DisasterDeclarationsSummaries v2, snapshot 2026-12-21)
+license: other
+license_name: us-government-public-domain
+license_link: https://www.fema.gov/about/openfema/terms-conditions
+tags: [fema, disasters, disaster-declarations, emergency-management, stafford-act, openfema, counties, public-data, duckdb]
+size_category: 10K<n<100K
+alias: db
+intro: |
+  The complete OpenFEMA **Disaster Declarations Summaries v2** dataset — every
+  federally declared disaster since 1953, at its source grain of one row per
+  designated area per declaration — as one queryable DuckDB. Snapshot taken
+  2026-12-21 UTC (70,702 designation rows, 5,299 distinct disasters), reconciled
+  exactly against the live endpoint's record count before and after extraction
+  and against an independent paginated pull. Beyond the canonical table the
+  database derives a one-row-per-disaster table (fields proven consistent within
+  each disaster number; program flags as explicit any-area aggregates), a
+  geography table with validated 5-digit county GEOIDs (statewide, tribal-area
+  and other non-county designations kept and typed, never force-joined), and a
+  county summary view that counts DISTINCT disasters rather than designation rows.
+
+  **Caveat:** a disaster *declaration* is an administrative designation under the
+  Stafford Act — neither a hazard catalog nor a loss estimate. Areas without a
+  designation may still have been hit, declaration practice has changed over the
+  decades, and nothing here measures damage. `fy_declared` is the **federal
+  fiscal year** (Oct–Sep): December 2026 declarations carry `fy_declared = 2027`.
+  Individual-assistance records, NFIP, grants and PA project data are out of scope.
+quick_start_sql: |
+  -- counties with the most distinct declared disasters
+  SELECT county_geoid, state, designated_area_example,
+         distinct_disasters, designation_rows
+  FROM db.disaster_county_summary
+  ORDER BY distinct_disasters DESC LIMIT 10;
+footer: |
+  **Source:** OpenFEMA API, Disaster Declarations Summaries v2
+  (https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries, documented
+  full-file JSONL distribution; dataset page
+  https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2).
+  Retrieved 2026-12-21T03:06:01Z–03:06:33Z UTC; source lastDataSetRefresh
+  2026-12-21T03:05:13.093Z; snapshot SHA-256
+  2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461. Each release
+  REPLACES the whole snapshot; nothing is appended across snapshots.
+
+  *This product uses the Federal Emergency Management Agency's OpenFEMA API, but
+  is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the
+  data or analyses derived from these data after the data have been retrieved
+  from the Agency's website(s).* OpenFEMA terms:
+  https://www.fema.gov/about/openfema/terms-conditions (data for statistical
+  research/reporting; no reidentification of individuals — not applicable to this
+  aggregate, area-level administrative dataset; no individual-rights or benefit
+  determinations).
+
+  Build pipeline, QA and documentation: https://github.com/ian-nason/fema-disasters

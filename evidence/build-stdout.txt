@@ -1,0 +1,17 @@
+GATE A ok: 64562421 bytes, sha256 2f8a9a237b38dce3...
+GATE B ok: 70702 records, 70702 distinct ids
+GATE C ok: endpoint counts + independent paginated pull reconcile (no pagination gaps; strata match)
+GATE D ok: database reproduces the scan counters
+built data/fema_disasters.duckdb; validation -> evidence/validation.json
+{
+ "qa": {
+  "qa_impossible_orderings": 2,
+  "qa_disaster_field_conflicts": 0
+ },
+ "geography": {
+  "statewide": 464,
+  "county": 69079,
+  "tribal_area": 1141,
+  "other_non_county": 18
+ }
+}
