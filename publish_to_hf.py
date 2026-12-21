@@ -3,10 +3,10 @@
 
 Uses datapond-build 0.1.5 ``publish_release`` (exact-identity release: data +
 dictionary + manifest in one commit, card pinned to that revision, every file
-hash-verified at the final revision). The only local addition: the rendered
-card gets ``viewer: false`` in its YAML front matter — the HF dataset viewer
-cannot preview a DuckDB file and would render noise — so the published card is
-dataset documentation only.
+hash-verified at the final revision). ``CardSpec.viewer`` defaults to false, so
+the published card carries ``viewer: false`` — the HF dataset viewer cannot
+preview a DuckDB file and would render noise — and stays dataset documentation
+only.
 """
 from __future__ import annotations
 
@@ -16,17 +16,6 @@ from pathlib import Path
 
 sys.path.insert(0, "/home/inason/datapond-maintenance/datapond-build/src")
 import datapond_build.publish as pub  # noqa: E402
-
-_render = pub.render_card
-
-
-def render_card_viewer_false(*args, **kwargs):
-    card = _render(*args, **kwargs)
-    assert card.startswith("---\n")
-    return card.replace("---\n", "---\nviewer: false\n", 1)
-
-
-pub.render_card = render_card_viewer_false
 
 
 def main() -> int:

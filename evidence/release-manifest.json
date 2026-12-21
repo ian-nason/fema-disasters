@@ -1,0 +1,158 @@
+{
+  "attach_file": "fema_disasters.duckdb",
+  "build": {
+    "built_at": null,
+    "command": "python publish_to_hf.py (build: python build_database.py --jsonl <snapshot>.jsonl --paginated <paginated>.json --out data/fema_disasters.duckdb)",
+    "environment": null,
+    "git_commit": null
+  },
+  "coverage": {
+    "caveat": "a declaration is an administrative designation, not a hazard catalog or loss estimate",
+    "data_date_range": "1953-05..2026-12 (declaration dates; fy_declared 1953..2027, federal fiscal years)",
+    "distinct_disasters": 5299,
+    "records": 70702,
+    "scope": "declaration designations only; individual-assistance records, NFIP, grants and PA projects excluded"
+  },
+  "dataset_id": "fema-disasters",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 16003072,
+      "name": "fema_disasters.duckdb",
+      "role": "database",
+      "sha256": "0b58f1a5e6bff6a166df752a359daf023ca0503bcabfcf74f3ad5dd0d36ffa7f"
+    },
+    {
+      "bytes": 8481,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "69364f49b4ce4991dcd0c2e964d97237a131494de63e352e4abd486abdcfc47c"
+    }
+  ],
+  "hf_repo": "Nason/fema-disasters-database",
+  "manifest_version": 1,
+  "publication": {
+    "command": "publish_to_hf.py",
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "f8253eadc50ee073fc549d1040edb67a73955f6b",
+    "published_at": "2026-12-21T03:17:49Z"
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.fema.gov/about/openfema/terms-conditions",
+    "license_name": "us-government-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "declaration_designations": 70702,
+      "disaster_geographies": 70702,
+      "disasters": 5299,
+      "qa_disaster_field_conflicts": 0,
+      "qa_impossible_orderings": 2,
+      "snapshot": 15
+    },
+    "tables": 6,
+    "total_rows": 146720
+  },
+  "sources": {
+    "build_metadata": {
+      "builder": "build_database.py (gates A-D; see module docstring)",
+      "environment": "python 3.12 (datapond-build 0.1.5 venv), duckdb 1.5.5, DuckDB memory_limit=1GB threads=2, WSL2 Linux x86_64",
+      "snapshot_model": "REPLACE: every release rebuilds the whole database from one reconciled snapshot; nothing is appended across snapshots"
+    },
+    "catalog": {
+      "identifier": "openfema-47",
+      "lastDataSetRefresh": "2026-12-21T03:05:13.093Z",
+      "publisher": "FEMA/Office of External Affairs/Disaster Operations Division",
+      "recordCount": 70702,
+      "retrieved_utc": "2026-12-21T03:06:02Z",
+      "title": "Disaster Declarations Summaries",
+      "url": "https://www.fema.gov/api/open/v1/DataSets?$filter=name eq 'DisasterDeclarationsSummaries'",
+      "version": 2
+    },
+    "coverage": {
+      "caveat": "a declaration is an administrative designation, not a hazard catalog or loss estimate",
+      "data_date_range": "1953-05..2026-12 (declaration dates; fy_declared 1953..2027, federal fiscal years)",
+      "distinct_disasters": 5299,
+      "records": 70702,
+      "scope": "declaration designations only; individual-assistance records, NFIP, grants and PA projects excluded"
+    },
+    "dataset_page": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2",
+    "edition": "OpenFEMA Disaster Declarations Summaries v2, snapshot 2026-12-21 (source lastDataSetRefresh 2026-12-21T03:05:13.093Z)",
+    "endpoint": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+    "extraction_reconciliation": {
+      "distinct_disaster_strata_by_state_and_type_equal": true,
+      "downloaded_records": 70702,
+      "endpoint_inlinecount_after": {
+        "count": 70702,
+        "rundate": "2026-12-21T03:09:41.731Z"
+      },
+      "endpoint_inlinecount_before": {
+        "count": 70702,
+        "rundate": "2026-12-21T03:06:02.083Z"
+      },
+      "paginated_pull_id_set_equal": true,
+      "verdict": "stable snapshot; no mid-extract count shift; no pagination gaps"
+    },
+    "quality_results": {
+      "county_summary_counties": 3266,
+      "details": "evidence/validation.json",
+      "fiscal_year_rule_violations": 0,
+      "gate_a_pinned_identity": "pass",
+      "gate_b_structure": "pass (29 exact keys, unique UUID ids, booleans, ISO dates, declarationType in {DR,EM,FM}, FIPS digit widths)",
+      "gate_c_count_and_strata_reconciliation": "pass (70,702 before == records == after; paginated id set and state/type distinct-disaster strata equal)",
+      "gate_d_db_equals_python_scan": "pass (rows, nulls per column, per-type counts, program-flag true-counts)",
+      "geography_type_counts": {
+        "county": 69079,
+        "other_non_county": 18,
+        "statewide": 464,
+        "tribal_area": 1141
+      },
+      "pytest": "13 passed",
+      "qa_disaster_field_conflicts": 0,
+      "qa_impossible_orderings": 2
+    },
+    "rights": {
+      "acknowledgment_required": "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).",
+      "license": "US government work (public domain); OpenFEMA terms and acknowledgment apply",
+      "restrictions": "Statistical research / reporting use; no reidentification of individuals (N/A to this aggregate area-level administrative dataset); no determinations affecting an individual's rights or benefit eligibility; FEMA/DHS logos require authorization.",
+      "terms_page_retrieval": "Plain scripted GET returned HTTP 403 on 2026-12-20 (page is script-blocked while the data API serves normally); the live page was successfully retrieved the same day via a browser-equivalent fetch (HTTP 200, page last updated 2025-01-22).",
+      "terms_url": "https://www.fema.gov/about/openfema/terms-conditions"
+    },
+    "source_files": [
+      {
+        "bytes": 64562421,
+        "name": "DisasterDeclarationsSummaries.jsonl",
+        "records": 70702,
+        "retrieved_utc": "2026-12-21T03:06:18Z (server Date header); extraction window 2026-12-21T03:06:01Z..03:06:33Z",
+        "role": "full-file export (documented OpenFEMA jsonl distribution)",
+        "sha256": "2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461",
+        "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.jsonl"
+      },
+      {
+        "name": "paginated_select_pull.json",
+        "records": 70702,
+        "retrieved_utc": "2026-12-21T03:08:21Z..2026-12-21T03:08:31Z",
+        "role": "independent reconciliation pull ($select=id,disasterNumber,state,declarationType&$orderby=id&$top=10000, 8 pages)",
+        "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$select=...&$orderby=id&$top=10000&$skip=..."
+      }
+    ]
+  },
+  "verified": {
+    "data_revision": "37e19399c80138528c31ba629d3e842039328cf4",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "fema_disasters.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "d4568235b07478f57a255e790473834d5e9550f3",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/fema-disasters-database/resolve/d4568235b07478f57a255e790473834d5e9550f3/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/fema-disasters-database/resolve/d4568235b07478f57a255e790473834d5e9550f3/README.md",
+      "fema_disasters.duckdb": "https://huggingface.co/datasets/Nason/fema-disasters-database/resolve/d4568235b07478f57a255e790473834d5e9550f3/fema_disasters.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/fema-disasters-database/resolve/d4568235b07478f57a255e790473834d5e9550f3/release-manifest.json"
+    },
+    "verified_at": "2026-12-21T03:18:50Z"
+  }
+}
