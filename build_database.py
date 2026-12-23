@@ -13,7 +13,7 @@ hit, and a designation says nothing about damage magnitude.
 Snapshot model: every build REPLACES the database from one reconciled snapshot
 of the live endpoint; nothing is appended across snapshots.
 
-Source (retrieved 2026-12-21):
+Source (retrieved 2026-12-23):
   endpoint      https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries
   full file     https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.jsonl
                 (a documented OpenFEMA full-file distribution, per the v1 DataSets
@@ -68,16 +68,16 @@ CATALOG_URL = "https://www.fema.gov/api/open/v1/DataSets?$filter=name%20eq%20%27
 TERMS_URL = "https://www.fema.gov/about/openfema/terms-conditions"
 
 SNAPSHOT = {
-    "sha256": "2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461",
-    "bytes": 64_562_421,
-    "records": 70_702,
-    "extraction_start_utc": "2026-12-21T03:06:01Z",
-    "extraction_end_utc": "2026-12-21T03:06:33Z",
-    "count_before": {"rundate": "2026-12-21T03:06:02.083Z", "count": 70_702},
-    "count_after": {"rundate": "2026-12-21T03:09:41.731Z", "count": 70_702},
-    "last_dataset_refresh": "2026-12-21T03:05:13.093Z",   # v1 DataSets catalog, openfema-47
-    "catalog_record_count": 70_702,
-    "paginated_pull_utc": "2026-12-21T03:08:21Z/2026-12-21T03:08:31Z",
+    "sha256": "dc1163abea43418f043e4e1aecc3b3546dee763b234056c394d53a164cf2e538",
+    "bytes": 64_563_685,
+    "records": 70_703,
+    "extraction_start_utc": "2026-12-23T23:08:42Z",
+    "extraction_end_utc": "2026-12-23T23:08:50Z",
+    "count_before": {"rundate": "2026-12-23T23:06:39.624Z", "count": 70_703},
+    "count_after": {"rundate": "2026-12-23T23:07:27.131Z", "count": 70_703},
+    "last_dataset_refresh": "2026-12-23T23:04:07.596Z",   # v1 DataSets catalog, openfema-47
+    "catalog_record_count": 70_703,
+    "paginated_pull_utc": "2026-12-23T23:07:35Z/2026-12-23T23:08:06Z",
 }
 
 # source key -> (snake_case column, duckdb type)
@@ -139,6 +139,9 @@ TRIBAL_PAT = (r"Indian|Tribe|Tribal|Reservation|Rancheria|Pueblo|Colony"
               r"|Band of|Nation(\s|$)|Chippewa|Sioux|Hopi|Navajo|Seminole"
               # Census tribal statistical / designated areas spelled as suffixes
               r"|\(OTSA\)|\(TDSA\)|TDSA$|\(TJSA\)|\(SAIR\)|ANVSA|Trust Lands"
+              # Dec 2026 FEMA relabeling abbreviations: "X Res. and Off-Res. TL",
+              # "X Res. and Off-Res. Trust Land", "X Comm. and ORTL"
+              r"|Off-Res\. TL|Off-Res\. Trust Land|ORTL\b"
               r"|\(Joint Area\)|Joint Area \(OTSA\)")
 
 

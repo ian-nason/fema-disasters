@@ -1,8 +1,8 @@
 {
-  "built_at_utc": "2026-12-21T03:16:15Z",
+  "built_at_utc": "2026-12-23T23:10:55Z",
   "counties_where_designation_rows_exceed_distinct_disasters": 66,
   "geography_type_counts": {
-    "county": 69079,
+    "county": 69080,
     "other_non_county": 18,
     "statewide": 464,
     "tribal_area": 1141
@@ -20,11 +20,11 @@
   ],
   "paginated_reconciliation": {
     "id_sets_equal": true,
-    "paginated_distinct_ids": 70702,
-    "paginated_rows": 70702,
+    "paginated_distinct_ids": 70703,
+    "paginated_rows": 70703,
     "retrieved": {
-      "retrieved_end_utc": "2026-12-21T03:08:31Z",
-      "retrieved_start_utc": "2026-12-21T03:08:21Z"
+      "retrieved_end_utc": "2026-12-23T23:08:06Z",
+      "retrieved_start_utc": "2026-12-23T23:07:35Z"
     },
     "row_count_equal": true,
     "strata_by_state_equal": true,
@@ -36,7 +36,7 @@
   },
   "scan": {
     "by_type": {
-      "DR": 46839,
+      "DR": 46840,
       "EM": 21698,
       "FM": 2165
     },
@@ -108,40 +108,40 @@
       "EM": 661,
       "FM": 1678
     },
-    "distinct_ids": 70702,
+    "distinct_ids": 70703,
     "flag_true_counts": {
       "hmProgramDeclared": 30021,
       "iaProgramDeclared": 16568,
       "ihProgramDeclared": 11894,
-      "paProgramDeclared": 66176,
+      "paProgramDeclared": 66177,
       "tribalRequest": 189
     },
     "incident_end_before_begin_rows": 2,
     "null_counts": {
       "declarationRequestDate": 10,
       "designatedIncidentTypes": 47812,
-      "disasterCloseoutDate": 17816,
+      "disasterCloseoutDate": 17817,
       "incidentEndDate": 616,
-      "lastIAFilingDate": 50808
+      "lastIAFilingDate": 50809
     },
-    "records": 70702
+    "records": 70703
   },
   "snapshot": {
-    "bytes": 64562421,
-    "catalog_record_count": 70702,
+    "bytes": 64563685,
+    "catalog_record_count": 70703,
     "count_after": {
-      "count": 70702,
-      "rundate": "2026-12-21T03:09:41.731Z"
+      "count": 70703,
+      "rundate": "2026-12-23T23:07:27.131Z"
     },
     "count_before": {
-      "count": 70702,
-      "rundate": "2026-12-21T03:06:02.083Z"
+      "count": 70703,
+      "rundate": "2026-12-23T23:06:39.624Z"
     },
-    "extraction_end_utc": "2026-12-21T03:06:33Z",
-    "extraction_start_utc": "2026-12-21T03:06:01Z",
-    "last_dataset_refresh": "2026-12-21T03:05:13.093Z",
-    "paginated_pull_utc": "2026-12-21T03:08:21Z/2026-12-21T03:08:31Z",
-    "records": 70702,
-    "sha256": "2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461"
+    "extraction_end_utc": "2026-12-23T23:08:50Z",
+    "extraction_start_utc": "2026-12-23T23:08:42Z",
+    "last_dataset_refresh": "2026-12-23T23:04:07.596Z",
+    "paginated_pull_utc": "2026-12-23T23:07:35Z/2026-12-23T23:08:06Z",
+    "records": 70703,
+    "sha256": "dc1163abea43418f043e4e1aecc3b3546dee763b234056c394d53a164cf2e538"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "edition": "OpenFEMA Disaster Declarations Summaries v2, snapshot 2026-12-21 (source lastDataSetRefresh 2026-12-21T03:05:13.093Z)",
+  "edition": "OpenFEMA Disaster Declarations Summaries v2, snapshot 2026-12-23 (source lastDataSetRefresh 2026-12-23T23:04:07.596Z)",
   "dataset_page": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2",
   "endpoint": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
   "catalog": {
@@ -8,44 +8,50 @@
     "title": "Disaster Declarations Summaries",
     "version": 2,
     "publisher": "FEMA/Office of External Affairs/Disaster Operations Division",
-    "lastDataSetRefresh": "2026-12-21T03:05:13.093Z",
-    "recordCount": 70702,
-    "retrieved_utc": "2026-12-21T03:06:02Z"
+    "lastDataSetRefresh": "2026-12-23T23:04:07.596Z",
+    "recordCount": 70703,
+    "retrieved_utc": "2026-12-23T23:06:40Z"
   },
   "source_files": [
     {
       "name": "DisasterDeclarationsSummaries.jsonl",
       "role": "full-file export (documented OpenFEMA jsonl distribution)",
       "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.jsonl",
-      "sha256": "2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461",
-      "bytes": 64562421,
-      "records": 70702,
-      "retrieved_utc": "2026-12-21T03:06:18Z (server Date header); extraction window 2026-12-21T03:06:01Z..03:06:33Z"
+      "sha256": "dc1163abea43418f043e4e1aecc3b3546dee763b234056c394d53a164cf2e538",
+      "bytes": 64563685,
+      "records": 70703,
+      "retrieved_utc": "extraction window 2026-12-23T23:08:42Z..23:08:50Z (endpoint counts cached 23:06:39/23:07:27)"
     },
     {
       "name": "paginated_select_pull.json",
       "role": "independent reconciliation pull ($select=id,disasterNumber,state,declarationType&$orderby=id&$top=10000, 8 pages)",
       "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$select=...&$orderby=id&$top=10000&$skip=...",
-      "records": 70702,
-      "retrieved_utc": "2026-12-21T03:08:21Z..2026-12-21T03:08:31Z"
+      "records": 70703,
+      "retrieved_utc": "2026-12-23T23:07:35Z..2026-12-23T23:08:06Z"
     }
   ],
   "extraction_reconciliation": {
-    "endpoint_inlinecount_before": {"rundate": "2026-12-21T03:06:02.083Z", "count": 70702},
-    "endpoint_inlinecount_after": {"rundate": "2026-12-21T03:09:41.731Z", "count": 70702},
-    "downloaded_records": 70702,
+    "endpoint_inlinecount_before": {
+      "rundate": "2026-12-23T23:06:39.624Z",
+      "count": 70703
+    },
+    "endpoint_inlinecount_after": {
+      "rundate": "2026-12-23T23:07:27.131Z",
+      "count": 70703
+    },
+    "downloaded_records": 70703,
     "paginated_pull_id_set_equal": true,
     "distinct_disaster_strata_by_state_and_type_equal": true,
     "verdict": "stable snapshot; no mid-extract count shift; no pagination gaps"
   },
   "build_metadata": {
     "builder": "build_database.py (gates A-D; see module docstring)",
-    "environment": "python 3.12 (datapond-build 0.1.5 venv), duckdb 1.5.5, DuckDB memory_limit=1GB threads=2, WSL2 Linux x86_64",
+    "environment": "python 3.12.3, duckdb 1.5.1 (python) / DuckDB memory_limit=1GB threads=2, datapond-build 0.1.7, WSL2 Linux x86_64",
     "snapshot_model": "REPLACE: every release rebuilds the whole database from one reconciled snapshot; nothing is appended across snapshots"
   },
   "coverage": {
     "data_date_range": "1953-05..2026-12 (declaration dates; fy_declared 1953..2027, federal fiscal years)",
-    "records": 70702,
+    "records": 70703,
     "distinct_disasters": 5299,
     "scope": "declaration designations only; individual-assistance records, NFIP, grants and PA projects excluded",
     "caveat": "a declaration is an administrative designation, not a hazard catalog or loss estimate"
@@ -53,11 +59,16 @@
   "quality_results": {
     "gate_a_pinned_identity": "pass",
     "gate_b_structure": "pass (29 exact keys, unique UUID ids, booleans, ISO dates, declarationType in {DR,EM,FM}, FIPS digit widths)",
-    "gate_c_count_and_strata_reconciliation": "pass (70,702 before == records == after; paginated id set and state/type distinct-disaster strata equal)",
+    "gate_c_count_and_strata_reconciliation": "pass (70,703 before == records == after; paginated id set and state/type distinct-disaster strata equal)",
     "gate_d_db_equals_python_scan": "pass (rows, nulls per column, per-type counts, program-flag true-counts)",
     "qa_impossible_orderings": 2,
     "qa_disaster_field_conflicts": 0,
-    "geography_type_counts": {"county": 69079, "statewide": 464, "tribal_area": 1141, "other_non_county": 18},
+    "geography_type_counts": {
+      "county": 69080,
+      "statewide": 464,
+      "tribal_area": 1141,
+      "other_non_county": 18
+    },
     "county_summary_counties": 3266,
     "fiscal_year_rule_violations": 0,
     "pytest": "13 passed",
@@ -69,5 +80,17 @@
     "acknowledgment_required": "This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).",
     "restrictions": "Statistical research / reporting use; no reidentification of individuals (N/A to this aggregate area-level administrative dataset); no determinations affecting an individual's rights or benefit eligibility; FEMA/DHS logos require authorization.",
     "license": "US government work (public domain); OpenFEMA terms and acknowledgment apply"
+  },
+  "diff_vs_previous_release": {
+    "previous_revision": "d4568235b07478f57a255e790473834d5e9550f3",
+    "previous_records": 70702,
+    "common_ids": 70662,
+    "added_ids": 41,
+    "removed_ids": 40,
+    "changed_common_ids": 0,
+    "logical_combos_new": 26,
+    "logical_combos_displaced": 25,
+    "summary": "40 tribal-area designations re-issued under new ids with renamed labels; 1 new designation (Mobile County, AL on DR-4963); zero field changes on common ids",
+    "evidence": "run-20261223-fable sources/fema/diff-vs-pinned.json and rename-analysis.json"
   }
 }
