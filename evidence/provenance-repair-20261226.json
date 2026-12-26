@@ -1,0 +1,92 @@
+{
+  "what": "docs-only provenance repair of release-manifest.json on the Hugging Face dataset repo; no data file, card, or dictionary changed (git blob / LFS identity proven below)",
+  "dataset_id": "fema-disasters",
+  "hf_repo": "Nason/fema-disasters-database",
+  "old_revision": "bd24c7d4affa3119baea74b8ad4eb2e4e583e340",
+  "new_revision": "8f64e2f0de9d3eddda0c4aff4dbc05946fa0fb9a",
+  "repaired_build_block": {
+    "built_at": null,
+    "command": "python publish_to_hf.py (build: python build_database.py --jsonl <snapshot>.jsonl --paginated <paginated>.json --out data/fema_disasters.duckdb)",
+    "environment": null,
+    "git_commit": "0432b0341834faf4e89d01c690c597261bf962e1",
+    "git_remote": "https://github.com/ian-nason/fema-disasters",
+    "provenance_repair": {
+      "basis": "The executing commit 0432b0341834faf4e89d01c690c597261bf962e1 is established by (1) this manifest's own publication.git_commit, recorded by the publishing process running in the same working tree, and (2) the release record of run-20261226-fable (RELEASES.json build_commit; receipts/fema.md). The commit is on ian-nason/fema-disasters main ('Snapshot refresh 2026-12-26: 70,707 designations').",
+      "limits": "Working-tree cleanliness at build time was not recorded, so no tree_state is claimed. built_at was not recorded and stays null (publication was 2026-12-26T17:29:11Z).",
+      "repair": "metadata-only: build.git_commit was null at publication because datapond-build 0.1.8 took construction provenance only from an explicit receipt and the receipt carried no commit. No data file changed in this revision.",
+      "repaired_at": "2026-12-26T19:49:02Z"
+    }
+  },
+  "identity_proof": {
+    "before": {
+      "fema_disasters.duckdb": {
+        "size": 16265216,
+        "blob_id": "ede5efca0551c555e81f68f8201c55276517a7cf",
+        "lfs_sha256": "dfde4fdaa911eca7f4a7231a4b6158a1da2d6fe074e627ac2efeac642740ca6a",
+        "lfs_size": 16265216
+      },
+      "README.md": {
+        "size": 9145,
+        "blob_id": "f24e2d65bc15deca5d9c244e9e8b553f3d900639",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "DICTIONARY.md": {
+        "size": 8481,
+        "blob_id": "24adb897cc5687bb2f458512f5bfda72970c2e22",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "release-manifest.json": {
+        "size": 9396,
+        "blob_id": "f5f76254ba634619c404ff3f4ec05f4f328e5e14",
+        "lfs_sha256": null,
+        "lfs_size": null
+      }
+    },
+    "after": {
+      "fema_disasters.duckdb": {
+        "size": 16265216,
+        "blob_id": "ede5efca0551c555e81f68f8201c55276517a7cf",
+        "lfs_sha256": "dfde4fdaa911eca7f4a7231a4b6158a1da2d6fe074e627ac2efeac642740ca6a",
+        "lfs_size": 16265216
+      },
+      "README.md": {
+        "size": 9145,
+        "blob_id": "f24e2d65bc15deca5d9c244e9e8b553f3d900639",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "DICTIONARY.md": {
+        "size": 8481,
+        "blob_id": "24adb897cc5687bb2f458512f5bfda72970c2e22",
+        "lfs_sha256": null,
+        "lfs_size": null
+      },
+      "release-manifest.json": {
+        "size": 10413,
+        "blob_id": "b4efe3e972a4b51ee46a0a69375c27c9d3811be5",
+        "lfs_sha256": null,
+        "lfs_size": null
+      }
+    }
+  },
+  "client_retests": {
+    "python": {
+      "attach_url": "https://huggingface.co/datasets/Nason/fema-disasters-database/resolve/8f64e2f0de9d3eddda0c4aff4dbc05946fa0fb9a/fema_disasters.duckdb",
+      "base_tables": 6,
+      "designations": 70707,
+      "dr4966": 6
+    },
+    "python_client": "datapond 0.1.8 (python), duckdb 1.5.1",
+    "r": {
+      "revision": "8f64e2f0de9d3eddda0c4aff4dbc05946fa0fb9a",
+      "base_tables": 6,
+      "designations": 70707,
+      "dr4966": 6
+    },
+    "r_client": "R env: datapond 0.1.1, duckdb 1.5.5 (Rscript --vanilla, no token)"
+  },
+  "run": "run-20261226b-fable (provenance lane)",
+  "gate": "datapond-build 0.1.9 (tag v0.1.9): publish_release now fails closed on dirty trees, unresolved/detached HEAD and missing source identities; validate_manifest_provenance rejects a manifest whose build.git_commit is not a full sha unless it carries the documented git_commit_status + reproduction_of_commit repair form"
+}
