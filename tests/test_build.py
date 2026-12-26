@@ -8,7 +8,7 @@ import duckdb
 import pytest
 
 DB = Path(__file__).resolve().parent.parent / "data" / "fema_disasters.duckdb"
-PINNED_RECORDS = 70_703
+PINNED_RECORDS = 70_707
 PINNED_DISASTERS = 5_299
 
 

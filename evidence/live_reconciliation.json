@@ -1,6 +1,12 @@
 {
  "id_set_equal": true,
  "strata_equal": true,
+ "row_count_equal": true,
+ "paginated_rows": 70707,
+ "retrieved": {
+  "retrieved_end_utc": "2026-12-26T17:24:06Z",
+  "retrieved_start_utc": "2026-12-26T17:23:54Z"
+ },
  "distinct_disasters_by_type": {
   "DR": 2960,
   "EM": 661,

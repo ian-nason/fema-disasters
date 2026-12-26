@@ -13,7 +13,7 @@ hit, and a designation says nothing about damage magnitude.
 Snapshot model: every build REPLACES the database from one reconciled snapshot
 of the live endpoint; nothing is appended across snapshots.
 
-Source (retrieved 2026-12-23):
+Source (retrieved 2026-12-26):
   endpoint      https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries
   full file     https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.jsonl
                 (a documented OpenFEMA full-file distribution, per the v1 DataSets
@@ -27,7 +27,7 @@ Gates (the build hard-fails on any mismatch):
            UTC or null (nulls only in the fields observed nullable); declarationType
            in {DR, EM, FM}; FIPS components are digit strings of the right width.
   GATE C - baseline reconciliation: record count equals the endpoint $inlinecount
-           taken before AND after the download (70,702), and the per-type /
+           taken before AND after the download (70,707), and the per-type /
            per-state distinct-disaster counts equal an independent paginated
            $orderby=id pull of the live endpoint (no pagination gaps).
   GATE D - database equality: DuckDB row counts, null counts, per-type counts and
@@ -60,7 +60,7 @@ from pathlib import Path
 
 import duckdb
 
-# --- Pinned snapshot identity (extraction of 2026-12-21, UTC) ---------------
+# --- Pinned snapshot identity (extraction of 2026-12-26, UTC) ---------------
 ENDPOINT = "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries"
 FULL_FILE_URL = ENDPOINT + ".jsonl"
 DATASET_PAGE = "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"
@@ -68,16 +68,16 @@ CATALOG_URL = "https://www.fema.gov/api/open/v1/DataSets?$filter=name%20eq%20%27
 TERMS_URL = "https://www.fema.gov/about/openfema/terms-conditions"
 
 SNAPSHOT = {
-    "sha256": "dc1163abea43418f043e4e1aecc3b3546dee763b234056c394d53a164cf2e538",
-    "bytes": 64_563_685,
-    "records": 70_703,
-    "extraction_start_utc": "2026-12-23T23:08:42Z",
-    "extraction_end_utc": "2026-12-23T23:08:50Z",
-    "count_before": {"rundate": "2026-12-23T23:06:39.624Z", "count": 70_703},
-    "count_after": {"rundate": "2026-12-23T23:07:27.131Z", "count": 70_703},
-    "last_dataset_refresh": "2026-12-23T23:04:07.596Z",   # v1 DataSets catalog, openfema-47
-    "catalog_record_count": 70_703,
-    "paginated_pull_utc": "2026-12-23T23:07:35Z/2026-12-23T23:08:06Z",
+    "sha256": "32e31102300c17d35548d560a96ca369646ccc5815331d49e64d3644099efb00",
+    "bytes": 64_567_476,
+    "records": 70_707,
+    "extraction_start_utc": "2026-12-26T17:23:22Z",
+    "extraction_end_utc": "2026-12-26T17:23:38Z",
+    "count_before": {"rundate": "2026-12-26T17:23:23.038Z", "count": 70_707},
+    "count_after": {"rundate": "2026-12-26T17:23:38.804Z", "count": 70_707},
+    "last_dataset_refresh": "2026-12-26T17:06:05.190Z",   # v1 DataSets catalog, openfema-47
+    "catalog_record_count": 70_707,
+    "paginated_pull_utc": "2026-12-26T17:23:54Z/2026-12-26T17:24:06Z",
 }
 
 # source key -> (snake_case column, duckdb type)

@@ -32,10 +32,10 @@ import urllib.request
 
 ENDPOINT = "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries"
 
-# identity pinned at the last published release (snapshot of 2026-12-23)
+# identity pinned at the last published release (snapshot of 2026-12-26)
 PINNED = {
-    "record_count": 70_703,
-    "max_row_last_refresh": "2026-12-23T12:07:05.992Z",
+    "record_count": 70_707,
+    "max_row_last_refresh": "2026-12-24T15:46:08.191Z",
 }
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish data/fema_disasters.duckdb to Nason/fema-disasters-database.
 
-Uses datapond-build 0.1.5 ``publish_release`` (exact-identity release: data +
+Uses datapond-build 0.1.8 ``publish_release`` (exact-identity release: data +
 dictionary + manifest in one commit, card pinned to that revision, every file
 hash-verified at the final revision). ``CardSpec.viewer`` defaults to false, so
 the published card carries ``viewer: false`` — the HF dataset viewer cannot

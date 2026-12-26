@@ -2,7 +2,7 @@
 
 Snapshot of the complete **OpenFEMA Disaster Declarations Summaries v2** dataset
 (every designated area within every federally declared disaster since 1953),
-taken 2026-12-23 UTC. 70,703 designation rows; 5,299 distinct disasters.
+taken 2026-12-26 UTC. 70,707 designation rows; 5,299 distinct disasters.
 
 **Caveat (read first):** a disaster *declaration* is an administrative
 designation under the Stafford Act. It is **not a hazard catalog and not a loss
@@ -15,16 +15,16 @@ deliberately out of scope.
 
 | concept | where |
 |---|---|
-| source refresh | `snapshot.source_last_dataset_refresh` (2026-12-23T23:04:07.596Z) and per-row `last_refresh` |
+| source refresh | `snapshot.source_last_dataset_refresh` (2026-12-26T17:06:05.190Z) and per-row `last_refresh` |
 | declaration / incident dates | `declaration_date`, `incident_begin_date`, `incident_end_date`, ... (the historical facts) |
-| retrieval (extraction window) | `snapshot.extraction_start_utc` .. `extraction_end_utc` (2026-12-23T23:08:42Z .. 23:08:50Z) |
+| retrieval (extraction window) | `snapshot.extraction_start_utc` .. `extraction_end_utc` (2026-12-26T17:23:22Z .. 17:23:38Z) |
 | build | `_metadata.built_at` |
 | revision | the Hugging Face release revision in `release-manifest.json` |
 
 All timestamps are stored as UTC `TIMESTAMP`; the declaration/incident dates are
 midnight-UTC timestamps carrying date-level information.
 
-## `declaration_designations` — canonical table (70,703 rows, PK `id`)
+## `declaration_designations` — canonical table (70,707 rows, PK `id`)
 
 One row per **designated area within a declared disaster** (the source grain).
 All 29 source fields are preserved; names are snake_case of the source field
@@ -90,7 +90,7 @@ disaster's designation rows**:
 Event-level program flags are defined **only** as these aggregates; per-area
 program availability lives in `declaration_designations`.
 
-## `disaster_geographies` — every designation row, geography-classified (70,703 rows)
+## `disaster_geographies` — every designation row, geography-classified (70,707 rows)
 
 Columns: `id` (designation PK), `disaster_number`, `state`, `declaration_type`,
 `declaration_date`, `fips_state_code`, `fips_county_code`, `place_code`,
@@ -98,7 +98,7 @@ Columns: `id` (designation PK), `disaster_number`, `state`, `declaration_type`,
 
 | `geography_type` | rows | meaning | `county_geoid` |
 |---|---|---|---|
-| `county` | 69,079 | county-level FIPS components present (county code 001–899) | `fips_state_code \|\| fips_county_code` (validated 5-digit string) |
+| `county` | 69,084 | county-level FIPS components present (county code 001–899) | `fips_state_code \|\| fips_county_code` (validated 5-digit string) |
 | `statewide` | 464 | `designated_area = 'Statewide'`, county code `000` | NULL |
 | `tribal_area` | 1,141 | county code `000` and a tribal-area name pattern (reservation, OTSA/TDSA/ANVSA/TJSA/SAIR, trust lands, ...) or `tribal_request` | NULL |
 | `other_non_county` | 18 | county code `000`, no recognized pattern (e.g. `Aleutian Islands (Census Subarea)`, `Aur (County-equivalent)`, `Palau Island (State)`) | NULL |
@@ -131,6 +131,6 @@ the same disaster set — plus first/last `declaration_date`. 3,266 counties.
 ## `snapshot` — provenance (key/value)
 
 Extraction window (UTC), endpoint `$inlinecount` before/after the download
-(both 70,703), full-file SHA-256 and byte size, source `lastDataSetRefresh`,
+(both 70,707), full-file SHA-256 and byte size, source `lastDataSetRefresh`,
 the required OpenFEMA acknowledgment, and the declaration-is-not-a-hazard-catalog
 caveat.

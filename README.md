@@ -5,8 +5,8 @@ the complete OpenFEMA **Disaster Declarations Summaries v2** dataset as one
 queryable DuckDB (`fema_disasters.duckdb`).
 
 **Scope:** every federally declared disaster since 1953 at the source grain of
-one row per designated area per declaration (70,703 rows, 5,299 disasters in the
-2026-12-23 snapshot). Individual-assistance records, NFIP, grants and PA project
+one row per designated area per declaration (70,707 rows, 5,299 disasters in the
+2026-12-26 snapshot). Individual-assistance records, NFIP, grants and PA project
 data are deliberately **out of scope**.
 
 **Caveat:** a disaster *declaration* is an administrative designation under the
@@ -18,9 +18,9 @@ federal **fiscal** year (Oct–Sep), so December 2026 declarations carry
 
 | table | rows | grain |
 |---|---|---|
-| `declaration_designations` | 70,703 | canonical: one designated area per declaration, all 29 source fields, PK = source `id` |
+| `declaration_designations` | 70,707 | canonical: one designated area per declaration, all 29 source fields, PK = source `id` |
 | `disasters` | 5,299 | one per `disaster_number`; fields proven consistent within the number; `*_declared_any` program aggregates |
-| `disaster_geographies` | 70,703 | every designation with `geography_type` + validated `county_geoid` |
+| `disaster_geographies` | 70,707 | every designation with `geography_type` + validated `county_geoid` |
 | `disaster_county_summary` | view | per county: `COUNT(DISTINCT disaster_number)`, not designation rows |
 | `qa_impossible_orderings`, `qa_disaster_field_conflicts` | 2, 0 | QA reports (nothing silently rewritten) |
 | `snapshot` | 15 | provenance of this snapshot |

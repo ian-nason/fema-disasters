@@ -1,6 +1,6 @@
 repo: Nason/fema-disasters-database
 file: fema_disasters.duckdb
-pretty_name: FEMA Disaster Declarations (OpenFEMA DisasterDeclarationsSummaries v2, snapshot 2026-12-23)
+pretty_name: FEMA Disaster Declarations (OpenFEMA DisasterDeclarationsSummaries v2, snapshot 2026-12-26)
 license: other
 license_name: us-government-public-domain
 license_link: https://www.fema.gov/about/openfema/terms-conditions
@@ -11,7 +11,7 @@ intro: |
   The complete OpenFEMA **Disaster Declarations Summaries v2** dataset — every
   federally declared disaster since 1953, at its source grain of one row per
   designated area per declaration — as one queryable DuckDB. Snapshot taken
-  2026-12-23 UTC (70,703 designation rows, 5,299 distinct disasters), reconciled
+  2026-12-26 UTC (70,707 designation rows, 5,299 distinct disasters), reconciled
   exactly against the live endpoint's record count before and after extraction
   and against an independent paginated pull. Beyond the canonical table the
   database derives a one-row-per-disaster table (fields proven consistent within
@@ -37,9 +37,9 @@ footer: |
   (https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries, documented
   full-file JSONL distribution; dataset page
   https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2).
-  Retrieved 2026-12-23T23:08:42Z–23:08:50Z UTC; source lastDataSetRefresh
-  2026-12-23T23:04:07.596Z; snapshot SHA-256
-  dc1163abea43418f043e4e1aecc3b3546dee763b234056c394d53a164cf2e538. Each release
+  Retrieved 2026-12-26T17:23:22Z–17:23:38Z UTC; source lastDataSetRefresh
+  2026-12-26T17:06:05.190Z; snapshot SHA-256
+  32e31102300c17d35548d560a96ca369646ccc5815331d49e64d3644099efb00. Each release
   REPLACES the whole snapshot; nothing is appended across snapshots.
 
   *This product uses the Federal Emergency Management Agency's OpenFEMA API, but

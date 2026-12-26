@@ -1,5 +1,5 @@
 {
-  "edition": "OpenFEMA Disaster Declarations Summaries v2, snapshot 2026-12-23 (source lastDataSetRefresh 2026-12-23T23:04:07.596Z)",
+  "edition": "OpenFEMA Disaster Declarations Summaries v2, snapshot 2026-12-26 (source lastDataSetRefresh 2026-12-26T17:06:05.190Z)",
   "dataset_page": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2",
   "endpoint": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
   "catalog": {
@@ -8,50 +8,50 @@
     "title": "Disaster Declarations Summaries",
     "version": 2,
     "publisher": "FEMA/Office of External Affairs/Disaster Operations Division",
-    "lastDataSetRefresh": "2026-12-23T23:04:07.596Z",
-    "recordCount": 70703,
-    "retrieved_utc": "2026-12-23T23:06:40Z"
+    "lastDataSetRefresh": "2026-12-26T17:06:05.190Z",
+    "recordCount": 70707,
+    "retrieved_utc": "2026-12-26T17:23:23Z"
   },
   "source_files": [
     {
       "name": "DisasterDeclarationsSummaries.jsonl",
       "role": "full-file export (documented OpenFEMA jsonl distribution)",
       "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.jsonl",
-      "sha256": "dc1163abea43418f043e4e1aecc3b3546dee763b234056c394d53a164cf2e538",
-      "bytes": 64563685,
-      "records": 70703,
-      "retrieved_utc": "extraction window 2026-12-23T23:08:42Z..23:08:50Z (endpoint counts cached 23:06:39/23:07:27)"
+      "sha256": "32e31102300c17d35548d560a96ca369646ccc5815331d49e64d3644099efb00",
+      "bytes": 64567476,
+      "records": 70707,
+      "retrieved_utc": "extraction window 2026-12-26T17:23:22Z..17:23:38Z (endpoint counts 17:23:23/17:23:38)"
     },
     {
       "name": "paginated_select_pull.json",
-      "role": "independent reconciliation pull ($select=id,disasterNumber,state,declarationType&$orderby=id&$top=10000, 8 pages)",
+      "role": "independent reconciliation pull ($select=id,disasterNumber,state,declarationType&$orderby=id&$top=10000&$inlinecount=allpages, 8 pages; fetched == reported total on every page, no duplicate ids)",
       "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$select=...&$orderby=id&$top=10000&$skip=...",
-      "records": 70703,
-      "retrieved_utc": "2026-12-23T23:07:35Z..2026-12-23T23:08:06Z"
+      "records": 70707,
+      "retrieved_utc": "2026-12-26T17:23:54Z..2026-12-26T17:24:06Z"
     }
   ],
   "extraction_reconciliation": {
     "endpoint_inlinecount_before": {
-      "rundate": "2026-12-23T23:06:39.624Z",
-      "count": 70703
+      "rundate": "2026-12-26T17:23:23.038Z",
+      "count": 70707
     },
     "endpoint_inlinecount_after": {
-      "rundate": "2026-12-23T23:07:27.131Z",
-      "count": 70703
+      "rundate": "2026-12-26T17:23:38.804Z",
+      "count": 70707
     },
-    "downloaded_records": 70703,
+    "downloaded_records": 70707,
     "paginated_pull_id_set_equal": true,
     "distinct_disaster_strata_by_state_and_type_equal": true,
     "verdict": "stable snapshot; no mid-extract count shift; no pagination gaps"
   },
   "build_metadata": {
     "builder": "build_database.py (gates A-D; see module docstring)",
-    "environment": "python 3.12.3, duckdb 1.5.1 (python) / DuckDB memory_limit=1GB threads=2, datapond-build 0.1.7, WSL2 Linux x86_64",
+    "environment": "python 3.12.3, duckdb 1.5.1 (python) / DuckDB memory_limit=1GB threads=2, datapond-build 0.1.8, WSL2 Linux x86_64",
     "snapshot_model": "REPLACE: every release rebuilds the whole database from one reconciled snapshot; nothing is appended across snapshots"
   },
   "coverage": {
     "data_date_range": "1953-05..2026-12 (declaration dates; fy_declared 1953..2027, federal fiscal years)",
-    "records": 70703,
+    "records": 70707,
     "distinct_disasters": 5299,
     "scope": "declaration designations only; individual-assistance records, NFIP, grants and PA projects excluded",
     "caveat": "a declaration is an administrative designation, not a hazard catalog or loss estimate"
@@ -59,12 +59,12 @@
   "quality_results": {
     "gate_a_pinned_identity": "pass",
     "gate_b_structure": "pass (29 exact keys, unique UUID ids, booleans, ISO dates, declarationType in {DR,EM,FM}, FIPS digit widths)",
-    "gate_c_count_and_strata_reconciliation": "pass (70,703 before == records == after; paginated id set and state/type distinct-disaster strata equal)",
+    "gate_c_count_and_strata_reconciliation": "pass (70,707 before == records == after; paginated id set and state/type distinct-disaster strata equal)",
     "gate_d_db_equals_python_scan": "pass (rows, nulls per column, per-type counts, program-flag true-counts)",
     "qa_impossible_orderings": 2,
     "qa_disaster_field_conflicts": 0,
     "geography_type_counts": {
-      "county": 69080,
+      "county": 69084,
       "statewide": 464,
       "tribal_area": 1141,
       "other_non_county": 18
@@ -82,15 +82,24 @@
     "license": "US government work (public domain); OpenFEMA terms and acknowledgment apply"
   },
   "diff_vs_previous_release": {
-    "previous_revision": "d4568235b07478f57a255e790473834d5e9550f3",
-    "previous_records": 70702,
-    "common_ids": 70662,
-    "added_ids": 41,
-    "removed_ids": 40,
-    "changed_common_ids": 0,
-    "logical_combos_new": 26,
-    "logical_combos_displaced": 25,
-    "summary": "40 tribal-area designations re-issued under new ids with renamed labels; 1 new designation (Mobile County, AL on DR-4963); zero field changes on common ids",
-    "evidence": "run-20261223-fable sources/fema/diff-vs-pinned.json and rename-analysis.json"
+    "previous_revision": "50e1dfb29118dfb26e29c10304c16df5488f4602",
+    "previous_records": 70703,
+    "common_ids": 70701,
+    "common_ids_with_any_field_change": 0,
+    "added_ids": 6,
+    "removed_ids": 2,
+    "semantic_key": "(disaster_number, state, place_code); unique within added and removed sets",
+    "paired_on_semantic_key": 2,
+    "paired_field_changes": "both pairs (DR-4966 CO: Archuleta County, Rio Grande County; labels retained): ih_program_declared false->true, incident_end_date 2026-10-25->2026-11-05, last_ia_filing_date null->2027-01-30 (plus source bookkeeping last_refresh/hash)",
+    "unpaired_additions": "4 new county designations on DR-4966 CO: Conejos, La Plata, Mineral, Montezuma (PA on all four; IH additionally on Conejos and La Plata)",
+    "unpaired_removals": 0,
+    "summary": "net +4 designation rows, all on DR-4966 (Colorado, Flood, declared 2026-12-01): 2 designations re-issued under new ids with the same labels and three changed program/date fields; 4 genuinely new county designations; zero field changes on the 70,701 common ids",
+    "evidence": "run-20261226-fable receipts/evidence/fema-semantic-diff-20261226.json"
+  },
+  "erratum_corrected_this_release": {
+    "scope": "change description only; database contents of the 2026-12-23 release were and are correct",
+    "wrong_public_text": "the 2026-12-23 refresh was described as 40 tribal-area designations re-issued under renamed labels plus one new county designation",
+    "corrected_text": "The 2026-12-23 snapshot reflected 25 tribal-area designations re-issued under renamed labels, 15 Florida county designations on disaster 4955 with a revised last individual-assistance filing date (December 26 to January 9; labels retained), and one added county designation (Mobile County, AL).",
+    "corrected_in": ["CHANGELOG.md 0.1.1 entry (shipped in the dataset card of this release)"]
   }
 }
