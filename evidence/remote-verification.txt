@@ -1,5 +1,12 @@
-tables: [('declaration_designations', 70702), ('disaster_geographies', 70702), ('disasters', 5299), ('qa_disaster_field_conflicts', 0), ('qa_impossible_orderings', 2), ('snapshot', 15)]
-rows/ids: (70702, 70702)
-disasters: (5299,)
-top counties: [('06037', 88, 88), ('06065', 66, 66), ('06071', 61, 61)]
-snapshot sha: ('2f8a9a237b38dce3a36d35e2a5af747d98e1c84e11dc270364ed8957a03c0461',)
+base tables: ['declaration_designations', 'disaster_geographies', 'disasters', 'qa_disaster_field_conflicts', 'qa_impossible_orderings', 'snapshot']
+declaration_designations 70707
+disaster_geographies 70707
+disasters 5299
+qa_disaster_field_conflicts 0
+qa_impossible_orderings 2
+snapshot 15
+view disaster_county_summary rows: 3266
+distinct disasters: 5299
+4966: [(6, ['Archuleta County', 'Conejos County', 'La Plata County', 'Mineral County', 'Montezuma County', 'Rio Grande County'])]
+key conservation vs 50e1dfb: common=70701 changed_common=0 added=6 removed=2
+unchanged=70701
